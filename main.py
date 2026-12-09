@@ -17,6 +17,13 @@ RECIPE = (
     "Macerate 4w, shake, strain. Patch-test; dilute; no flame."
 )
 
+# The gate allows 1-280 UTF-8 characters: fail loudly at build time
+# rather than silently shipping an entry the scorer would refuse.
+assert 1 <= len(RECIPE) <= 280, (
+    f"recipe is {len(RECIPE)} chars, gate is 1-280"
+)
+assert RECIPE.strip(), "recipe must not be whitespace-only"
+
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
